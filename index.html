@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Có thư cho Dũng</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#ffe3ea">
+<link rel="preload" href="patrickhand.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Patrick Hand";src:url(patrickhand.woff2) format("woff2");font-display:block}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color-scheme:light;color:#2b4270;font-family:"Patrick Hand","Comic Sans MS",cursive;
+  background:radial-gradient(circle at 50% 40%,#fffafb 0,#ffe9ee 45%,#ffcfdb 100%)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid #7fa9dc;outline-offset:6px;border-radius:10px}
+
+/* envelope */
+.scene{position:fixed;inset:0 0 90px;display:grid;place-items:center;perspective:1400px}
+.scene,.tilt,.env,.back{transform-style:preserve-3d}
+.scene{transform-style:flat}
+.tilt{--w:min(84vw,480px,88vh);width:var(--w);height:calc(var(--w)*.66);position:relative;padding:0;display:block;
+  transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-12deg));transition:transform .25s ease-out}
+.env{position:absolute;inset:0;animation:float 5s ease-in-out infinite;transition:transform 1.3s cubic-bezier(.6,.05,.25,1)}
+@keyframes float{50%{translate:0 -14px}}
+.flip .env{transform:rotateY(180deg)}
+.face,.back,.back>*{position:absolute;inset:0}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face svg,.back svg{width:100%;height:100%;display:block;overflow:visible}
+.back{transform:rotateY(180deg)}
+.inner{transform:translateZ(1px)}
+.slip{inset:5% 4% 4%!important;transform:translateZ(3px);border-radius:4px;background:#dceefd var(--bf) 0 0/150px;box-shadow:0 0 0 1px #b9d8f2;transition:transform 1.2s cubic-bezier(.3,.7,.3,1)}
+.pocket{transform:translateZ(6px)}
+.flap{transform-origin:50% 0;transform:translateZ(8px) rotateX(0);transition:transform 1s cubic-bezier(.5,0,.3,1)}
+.seal{transform:translateZ(11px);transition:transform .5s,opacity .5s}
+.unseal .seal{transform:translateZ(90px) scale(1.5) rotate(18deg);opacity:0}
+.open .flap{transform:translateZ(0) rotateX(180deg)}
+.out .slip{transform:translateZ(3px) translateY(-88%)}
+.shadow{position:absolute;left:8%;right:8%;bottom:-24%;height:16%;background:radial-gradient(closest-side,#c9607f55,#c9607f00)}
+.hint{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-size:24px;color:#a8405f;transition:opacity .4s;pointer-events:none;margin:0}
+.flip .hint,.flip .shadow{opacity:0}
+.scene{transition:opacity .7s,transform .9s}
+.read .scene{opacity:0;transform:translateY(30vh) scale(.8);pointer-events:none;visibility:hidden;transition:opacity .7s,transform .9s,visibility 0s .9s}
+
+/* letter */
+.reader{position:fixed;inset:0 0 90px;overflow-y:auto;-webkit-overflow-scrolling:touch;visibility:hidden;padding:28px 14px 40px;perspective:1400px;perspective-origin:50% 40vh}
+.read .reader{visibility:visible}
+.paper{--l:38px;position:relative;max-width:760px;margin:0 auto;padding:var(--l) clamp(22px,7vw,68px) calc(var(--l)*2);font-size:22px;line-height:var(--l);
+  background-color:#e3f1fd;border-radius:5px;box-shadow:0 24px 50px #b4506e40,0 2px 5px #7a9cc444;
+  transform-origin:50% 0;transform:translateY(60vh) rotateX(-75deg) scale(.6);opacity:0;transition:transform 1.4s cubic-bezier(.2,.75,.25,1),opacity .5s}
+.read .paper{transform:none;opacity:1}
+.paper::before{content:"";position:absolute;inset:0;border-radius:5px;pointer-events:none;
+  background:repeating-linear-gradient(#0000 0 37px,#a9cdec88 37px 38px),var(--bf) 0 0/230px}
+.paper p{position:relative;margin:0 0 var(--l);overflow-wrap:break-word}
+.paper .love{font-size:30px;margin-bottom:0}
+.paper .sign{text-align:right;font-size:26px;margin-bottom:0}
+.fold{display:block;position:relative;margin:var(--l) auto 0;min-height:44px;padding:4px 24px;font-size:20px;border-radius:30px;background:#f6a5ba;color:#5c1a30}
+
+/* butterflies */
+.fly{position:fixed;left:0;top:0;width:var(--s);height:var(--s);pointer-events:none;perspective:300px;animation:path var(--d) linear infinite;animation-delay:var(--o)}
+.reader{z-index:1}.music,.tip{z-index:2}
+@keyframes path{0%{transform:translate(-12vw,var(--y)) rotate(50deg)}25%{transform:translate(25vw,calc(var(--y) - 16vh)) rotate(75deg)}
+ 50%{transform:translate(52vw,calc(var(--y) + 6vh)) rotate(48deg)}75%{transform:translate(80vw,calc(var(--y) - 12vh)) rotate(70deg)}100%{transform:translate(112vw,var(--y)) rotate(55deg)}}
+.fly svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fly .r{animation:flap .55s ease-in-out infinite alternate;transform-origin:50% 50%}
+.fly .lf{animation:flapl .55s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes flap{to{transform:rotateY(68deg)}}
+@keyframes flapl{to{transform:rotateY(-68deg)}}
+
+/* music */
+.music{position:fixed;left:0;right:0;bottom:0;height:90px;padding:0 12px 8px;display:flex;align-items:center;justify-content:center}
+.music>div{width:min(100%,520px);height:80px}
+.music iframe{display:block;border:0;border-radius:12px}
+.tip{position:fixed;left:50%;bottom:94px;translate:-50% 0;width:max-content;max-width:92vw;margin:0;padding:5px 18px;border-radius:20px;background:#fff;color:#a8405f;font-size:18px;box-shadow:0 4px 14px #b4506e33;text-align:center}
+.tip[hidden]{display:none}
+@media(max-width:600px){.paper{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.env,.fly,.fly *{animation:none!important}.fly{display:none}.env,.flap,.slip,.seal,.paper,.scene,.tilt{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="wing"><path d="M50 46C58 20 82 6 94 14c8 6 2 32-14 40-10 5-22 2-30-4z" fill="var(--a,#8fbdf0)"/><path d="M50 50c12 0 30 6 32 18 2 13-10 22-19 16-8-5-12-20-13-34z" fill="var(--b,#f3a3bd)"/><path d="M62 38c6-10 16-17 24-17-1 10-9 20-20 23z" fill="#fff" opacity=".5"/><circle cx="68" cy="68" r="5" fill="#fff" opacity=".6"/></g>
+  <g id="body"><path d="M50 34q-4-12-12-15M50 34q4-12 12-15" fill="none" stroke="#51608c" stroke-width="2" stroke-linecap="round"/><rect x="47.5" y="32" width="5" height="40" rx="2.5" fill="#51608c"/></g>
+  <g id="bfly"><use href="#wing"/><use href="#wing" transform="matrix(-1 0 0 1 100 0)"/><use href="#body"/></g>
+  <linearGradient id="g1" x2="1" y2="1"><stop stop-color="#ffc9d7"/><stop offset="1" stop-color="#f9adc2"/></linearGradient>
+  <linearGradient id="g2" x2="0" y2="1"><stop stop-color="#fbb6c9"/><stop offset="1" stop-color="#ffd0dc"/></linearGradient>
+  <mask id="perf"><rect width="104" height="124" fill="#fff"/><rect width="104" height="124" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 10.364"/></mask>
+</defs></svg>
+
+<main class="scene">
+  <button class="tilt" id="env" aria-label="Mở thư">
+    <span class="shadow"></span>
+    <span class="env">
+      <span class="face"><svg viewBox="0 0 480 317">
+        <rect width="480" height="317" rx="10" fill="url(#g1)"/>
+        <rect x="9" y="9" width="462" height="299" rx="6" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="9 7" opacity=".75"/>
+        <g transform="translate(350 26) rotate(3 52 62)"><rect x="3" y="5" width="104" height="124" fill="#c75f7f" opacity=".25" mask="url(#perf)"/>
+          <g mask="url(#perf)"><rect width="104" height="124" fill="#fff"/></g><rect x="10" y="10" width="84" height="104" fill="#d5eafc"/>
+          <use href="#bfly" transform="translate(12 18) scale(.8)"/><text x="52" y="108" text-anchor="middle" font-size="14" fill="#48608f">2027</text></g>
+        <g fill="none" stroke="#7d4a78" stroke-width="2" opacity=".5" transform="rotate(-8 310 80)"><circle cx="300" cy="78" r="37"/><circle cx="300" cy="78" r="29"/>
+          <path d="M340 60q12-7 24 0t24 0M342 74q12-7 24 0t24 0M342 88q12-7 24 0t24 0"/></g>
+        <text x="300" y="84" transform="rotate(-8 310 80)" text-anchor="middle" font-size="15" fill="#7d4a78" opacity=".8">31.12.26</text>
+        <text x="70" y="205" font-size="44" fill="#7a2842">Gửi Dũng iu</text>
+        <path d="M70 224q50-7 100 0t110-2" fill="none" stroke="#7a2842" stroke-width="2" opacity=".45"/>
+        <use href="#bfly" transform="translate(30 28) rotate(-18 25 25) scale(.5)" opacity=".85"/>
+      </svg></span>
+      <span class="back">
+        <span class="inner"><svg viewBox="0 0 480 317"><rect width="480" height="317" rx="10" fill="#ee94ae"/></svg></span>
+        <span class="slip"></span>
+        <span class="pocket"><svg viewBox="0 0 480 317">
+          <path d="M0 4L232 172 0 317z" fill="#fbb9cb"/><path d="M480 4L248 172 480 317z" fill="#fbb9cb"/>
+          <path d="M4 317L222 158q18-13 36 0L476 317z" fill="#c75f7f" opacity=".22" transform="translate(0 -5)"/>
+          <path d="M0 307L222 160q18-13 36 0L480 307q0 10-10 10H10q-10 0-10-10z" fill="url(#g2)"/></svg></span>
+        <span class="flap"><svg viewBox="0 0 480 317"><path d="M4 6L222 190q18 14 36 0L476 6z" fill="#c75f7f" opacity=".25" transform="translate(0 5)"/>
+          <path d="M10 0H470q10 0 10 6L258 186q-18 14-36 0L0 6q0-6 10-6z" fill="#ffc3d3"/></svg></span>
+        <span class="seal"><svg viewBox="0 0 480 317"><g transform="translate(240 182)"><path d="M0 37C-52 4-38-34-14-32-5-31 0-22 0-18 0-22 5-31 14-32 38-34 52 4 0 37z" fill="#a83257" transform="translate(0 4)"/><path d="M0 37C-52 4-38-34-14-32-5-31 0-22 0-18 0-22 5-31 14-32 38-34 52 4 0 37z" fill="#dd5f85"/><use href="#bfly" transform="translate(-17 -20) scale(.34)" style="--a:#ffd5e0;--b:#ffd5e0"/></g></svg></span>
+      </span>
+    </span>
+  </button>
+  <p class="hint">Chạm để mở thư</p>
+</main>
+
+<div class="reader" id="reader" tabindex="-1" aria-label="Lá thư"><article class="paper">
+<p>Gửi Dũng iu, chắc là Dũng siêu cấp bất ngờ lắm vì lá thư úm ba la đột ngột xuất hiện này. Chỉ là em randomly thấy sẽ thật thú vị nếu em viết cho Dũng 1 lá thư bất ngờ cho năm mới thui hihi. Năm 2026 là 1 năm siêu cấp "biến động" với 7749 nhân sinh quan và cả mối quan hệ của mình ấy. Nhân sinh quan thì nó đúng là biến động kiểu bất ổn thật. Mối quan hệ của mình thì chỉ đơn thuần là mình trưởng thành hơn và có nhiều planning hơn, nhưng cũng có nhiều sự không chắc chắn hơn trong những thứ mình sẽ làm - kiểu làm thế nào, kết quả nó sẽ ra sao, và mình sẽ làm gì tiếp theo sau đó nữa. Nhưng dù có biến động đến đâu, thì mọi thứ mình đang làm đều là để tương lai siêu lâu về sau mình sẽ được ở bên nhau, 1 cách thật bình yên và ổn định (mà vẫn không thiếu đi những sự biến động cần thiết cho sự trưởng thành của mình). Nghe khá kì nhỉ, kiểu em khá thích sự biến động giật giật này í!</p>
+<p>Vậy là 2026 sắp qua (còn dưới nửa tiếng nữa thôi á đù...) và chắc chắn (chắc thế?) mình có thể nhìn lại và thấy năm nay mình đã maximize mọi cơ hội để học và lớn ở bên nhau. Nào là anh trở thành tsv Bách Khoa ngành IT, học tiếng Đức, và chắc hẳn còn nhiều thứ khác nữa mà bộ não nhỏ bé của em không nhớ hết được. Còn em thì tìm được định hướng nghiên cứu psych mà em cực kì thích, đổi cả major (trộm vía cực thích) và đỗ 1 cái fellowship và internship ở lab ở tít bờ Tây nè! Ôi thật thích sự taking risk để học và luôn cùng tiến của mình quá đi thôi!</p>
+<p>Thật sự là lúc đầu em khá là rén việc đề xuất vụ học văn bằng 2 với anh. Kiểu cảm giác nó sẽ khá đắt về cả tiền lẫn thời gian và công sức (và đúng là thế thật). 1 phần em cũng sợ em có thể làm anh sẽ cảm thấy tự ti và không được thoải mái với việc em lên lớp bảo anh làm cái này cái kia nữa.</p>
+<p>Vì thế nên lúc anh đón nhận và ngay lập tức thực hiện nó (kiểu nộp hồ sơ rồi đi học rồi siêu cấp lock in) em đúng kiểu... uầy cực kì inspiring và thấy đúng đây là người mình yêu rồi hí! Kiểu không thể tin được là anh có thể dứt khoát với việc đi học 1 cái bằng mới và quyết tâm vì nó đến thế khi anh nhận ra có 1 cơ hội mà việc học thêm có thể mang lại ấy?!?! Kiểu bình thường em nghĩ mọi người vẫn sẽ khá là ái ngại vì những trở ngại về tâm lý, tiền bạc, thời gian và nhiều thứ khác nữa (hoặc chỉ đơn giản là lười) để trì hoãn và thui chả đi học làm gì, vì app những thứ trong tầm resource có sẵn của mình cũng được mà nhỉ? (Đương nhiên là anh cũng thừa biết em rồi, em không tin vào cái đấy lắm.) Và vì thế mà em cũng đã được siêu cấp inspired để học 1 cái major cực mới mà em từng cực kì sợ và thấy khó (nó khó thật nhưng nó cũng vui cực kì luôn hehe) và dũng cảm hơn trong việc làm những thứ mà mình chả thể chắc chắn được kết quả. Hehe đôi bạn cùng tiến cuti quá nè!</p>
+<p>Cảm ơn anh vì đã ở bên em qua năm 2026, vì đã là stress reliever đúng nghĩa cho em trong mọi khoảnh khắc từ vui, buồn, cho đến bất lực. Cảm ơn anh vì đã luôn gossip cùng em, luôn đứng về phía em, quan tâm mỗi em, ưu tiên em lên hàng đầu, và chưa để em phải cảm thấy tủi thân dù chỉ là trong 1 khoảnh khắc. Cảm ơn anh vì đã dành rất nhiều thời gian để discuss những thứ trên trời dưới biển với em, lắng nghe em chia sẻ về những thứ mà anh chả cần biết mà cũng chả hiểu sao lại phải nghe?!?! Cảm ơn anh vì đã là 1 người yêu với self-esteem cực thấp (hoặc ít nhất là với em) để nghe mọi thứ (literally mọi thứ) cực kì critical mà em chia sẻ về ngành nghề, định hướng, công việc, blablabloblo của anh. Cảm ơn anh vì đã cực kì cực kì đón nhận sự khó tính, yêu cầu cực kì cao của em với anh...</p>
+<p>nhưng cũng luôn nhắc em nhớ em cần phải nhẹ nhàng hơn với bản thân như thế nào (dù đằng nào em cũng chả nghe hehe). Chắc chắn em sẽ còn nhiều lời cảm ơn để gửi đến anh trong tương lai, nhưng mà tạm thế đã nhé Dũng iu!</p>
+<p>Xin lỗi anh vừa 2026 vừa rồi em đã cực kì khó tính, cực kì yêu cầu cao (mà chắc chả phải mỗi 2026 vừa rồi, khéo là 2024 và cả 2025 trước đấy nữa í...) - thật sự là em cũng không thấy có lỗi vì cái này lắm đâu hô hô. Xin lỗi anh vì năm vừa rồi em có phần nào đó lơ là anh hơn - 1 phần vì em kiểu bị tập trung quá vào những thứ mình đang làm và đang học và dành bớt thời gian cho anh, 1 phần là vì em mải chơi và đi nói chuyện hang out với siêu nhiều bạn mới... Em đoán là anh sẽ nói là không sao đâu em làm thế không sai đâu mà... Honestly, em thật sự mong trong tương lai gần, anh sẽ ở bên em physically khi em làm tất cả những thứ đó nhé! Kiểu ở bên em lúc em đang ngồi học, ở bên em lúc em đang cười hố hố với các bạn, hoặc ở bên em để làm móc treo đồ và camera man lúc em đi chơi với các bạn và các em của em ấy!</p>
+<p>Chúc anh 2027 luôn luôn khoẻ mạnh (cực quan trọng), vui vẻ hạnh phúc, đạt được mọi mục tiêu từ học tập cho đến công việc. Chúc mình sẽ bên nhau thêm siêu nhiều siêu nhiều vô hạn số năm nữa và mọi điều chúng mình mong ước sẽ đến với!</p>
+<p class="love">Em yêu anh!</p>
+<p class="sign">Linh xinh yêu của Dũng</p>
+<button class="fold" id="fold">Gấp thư lại</button>
+</article></div>
+
+<div id="flies" aria-hidden="true"></div>
+<p class="tip" id="tip" hidden>Bấm ▶ để bật nhạc nhé</p>
+<aside class="music" aria-label="Nhạc nền"><div><div id="player"></div></div></aside>
+
+<script>
+{
+const $=i=>document.getElementById(i), B=document.body, env=$('env');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Faint butterflies printed on the paper
+const w='<path d="M50 46C58 20 82 6 94 14c8 6 2 32-14 40-10 5-22 2-30-4z"/><path d="M50 50c12 0 30 6 32 18 2 13-10 22-19 16-8-5-12-20-13-34z"/>';
+const one=(x,y,s,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="${c}">${w}<g transform="matrix(-1 0 0 1 100 0)">${w}</g></g>`;
+const tile=`<svg xmlns="http://www.w3.org/2000/svg" width="230" height="230" viewBox="0 0 230 230"><g opacity=".3">${one(22,24,.42,-18,'#7fb2e6')}${one(140,70,.3,22,'#f2a9c0')}${one(60,140,.28,12,'#9cc4ee')}${one(158,168,.4,-10,'#8bb9ea')}</g></svg>`;
+document.documentElement.style.setProperty('--bf',`url("data:image/svg+xml,${encodeURIComponent(tile)}")`);
+
+// Flying butterflies
+$('flies').innerHTML=[[46,24,20,0],[30,31,55,-9],[38,27,72,-17],[26,36,38,-25],[34,33,85,-5]].map(([s,d,y,o],i)=>
+ `<div class="fly" style="--s:${s}px;--d:${d}s;--y:${y}vh;--o:${o}s;${i%2?'--a:#f59ab6;--b:#ffc9d7':''}"><svg class="r" viewBox="0 0 100 100"><use href="#wing"/></svg><svg class="lf" viewBox="0 0 100 100"><use href="#wing" transform="matrix(-1 0 0 1 100 0)"/></svg><svg viewBox="0 0 100 100"><use href="#body"/></svg></div>`).join('');
+
+// Tilt follows mouse or finger
+addEventListener('pointermove',e=>{ if(calm||B.classList.contains('read'))return;
+ env.style.setProperty('--ry',(e.clientX/innerWidth-.5)*44+'deg'); env.style.setProperty('--rx',(.5-e.clientY/innerHeight)*30+'deg'); });
+
+// Music: the tap that opens the envelope also starts the song
+let player=null, ready=false, playing=false, wanted=false, last=0, dur=0;
+window.onSpotifyIframeApiReady=api=>api.createController($('player'),{uri:'spotify:track:2BlW3bhkl76ec35pbUx9ew',width:'100%',height:80},c=>{
+  player=c;
+  c.addListener('ready',()=>{ready=true; if(wanted&&!playing)c.play()});
+  c.addListener('playback_update',({data:d})=>{
+    if(!d)return;
+    const ended=d.isPaused&&dur>0&&last>dur-1500;
+    playing=!d.isPaused; if(playing&&d.position>0)$('tip').hidden=true;
+    if(d.duration)dur=d.duration;
+    last=ended?0:d.position;
+    if(ended)c.play();   // loop
+  });
+});
+const music=()=>{ if(playing)return; wanted=true; if(ready)player.play(); setTimeout(()=>{if(!playing)$('tip').hidden=false},4500); };
+
+// Open and fold
+const wait=ms=>new Promise(r=>setTimeout(r,calm?30:ms)); let busy=false;
+const steps=[['flip',1300],['unseal',450],['open',900],['out',1000],['read',0]];
+env.onclick=async()=>{ if(busy)return; busy=true; music();
+  env.style.setProperty('--rx','4deg'); env.style.setProperty('--ry','0deg');
+  for(const [c,t] of steps){B.classList.add(c); await wait(t)}
+  $('reader').scrollTop=0; $('reader').focus({preventScroll:true}); busy=false; };
+$('fold').onclick=async()=>{ if(busy)return; busy=true;
+  for(const [c] of [...steps].reverse()){B.classList.remove(c); await wait(c==='flip'?1300:700)}
+  env.focus({preventScroll:true}); busy=false; };
+}
+</script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body>
+</html>
